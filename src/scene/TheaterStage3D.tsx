@@ -461,7 +461,13 @@ export function TheaterStage3D({
       0.1,
       80,
     );
-    camera.position.set(0, 3.6, 12.2);
+    const computeResponsiveCamZ = (aspect: number) => {
+      if (aspect >= 1.25) return 12.2;
+      // Pull back smoothly on tablets & portrait phones so full stage fits horizontally
+      return Math.min(25, 12.2 + (1.25 - aspect) * 16);
+    };
+    let baseCamZ = computeResponsiveCamZ(camera.aspect);
+    camera.position.set(0, 3.6, baseCamZ);
     camera.lookAt(0, 2.1, 0);
 
     // Three-point warm/cool theatrical lighting rig
@@ -668,6 +674,7 @@ export function TheaterStage3D({
       const w = Math.max(1, container.clientWidth);
       const h = Math.max(1, container.clientHeight);
       camera.aspect = w / h;
+      baseCamZ = computeResponsiveCamZ(camera.aspect);
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
     };
@@ -718,11 +725,12 @@ export function TheaterStage3D({
       leftCurtain.position.x = THREE.MathUtils.damp(leftCurtain.position.x, leftTargetX, 3.0, dt);
       rightCurtain.position.x = THREE.MathUtils.damp(rightCurtain.position.x, rightTargetX, 3.0, dt);
 
-      // Camera smooth parallax sway
-      const camTargetX = prefersReduced ? 0 : pointer.x * 1.1;
+      // Camera smooth parallax sway + responsive zoom distance
+      const camTargetX = prefersReduced ? 0 : pointer.x * (camera.aspect < 0.8 ? 0.45 : 1.1);
       const camTargetY = prefersReduced ? 3.5 : 3.5 - pointer.y * 0.4;
       camera.position.x = THREE.MathUtils.damp(camera.position.x, camTargetX, 2.5, dt);
       camera.position.y = THREE.MathUtils.damp(camera.position.y, camTargetY, 2.5, dt);
+      camera.position.z = THREE.MathUtils.damp(camera.position.z, baseCamZ, 3.0, dt);
       camera.lookAt(0, 2.05, 0);
 
       // Rotate golden star toppers & twinkle fairy bulbs

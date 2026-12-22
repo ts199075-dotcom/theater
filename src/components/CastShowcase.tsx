@@ -19,6 +19,7 @@ function CastCard({ member, slideIndex, onSelect }: TiltCardProps) {
   const [imgFailed, setImgFailed] = useState(false);
 
   const handleMove = (e: MouseEvent<HTMLButtonElement>) => {
+    if (typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches) return;
     const rect = e.currentTarget.getBoundingClientRect();
     const px = (e.clientX - rect.left) / rect.width - 0.5;
     const py = (e.clientY - rect.top) / rect.height - 0.5;
@@ -126,7 +127,7 @@ export function CastShowcase({ onSelectForVideo, onCelebrate }: CastShowcaseProp
         <div className="rounded-3xl border border-[#d9a441]/35 bg-gradient-to-br from-[#1b161b] via-[#151925] to-[#111521] overflow-hidden">
           <div className="grid grid-cols-1 md:grid-cols-12 items-stretch">
             {/* Director Portrait */}
-            <div className="md:col-span-5 relative bg-[#0c0f16] min-h-[340px]">
+            <div className="md:col-span-5 relative bg-[#0c0f16] aspect-[4/5] max-h-[420px] md:max-h-none md:aspect-auto md:min-h-[380px] w-full">
               {directorImgFailed ? (
                 <div className="flex h-full w-full items-center justify-center p-10 text-center text-[#d9a441] font-display font-bold text-3xl">
                   {DIRECTOR.name}
@@ -144,37 +145,37 @@ export function CastShowcase({ onSelectForVideo, onCelebrate }: CastShowcaseProp
             </div>
 
             {/* Director Copy */}
-            <div className="md:col-span-7 flex flex-col justify-center p-7 sm:p-12 text-right">
-              <div className="flex items-center gap-2 text-sm text-[#d9a441] mb-3">
-                <Award className="w-4 h-4" />
+            <div className="md:col-span-7 flex flex-col justify-center p-6 sm:p-10 md:p-12 text-right">
+              <div className="flex items-center gap-2 text-xs sm:text-sm text-[#d9a441] mb-3">
+                <Award className="w-4 h-4 shrink-0" />
                 <span>تحية خاصة لإخراج المسرحية</span>
               </div>
-              <h2 className="font-display font-black text-4xl sm:text-5xl text-3d-gold [text-wrap:balance]">
+              <h2 className="font-display font-black text-3xl sm:text-5xl text-3d-gold [text-wrap:balance]">
                 {DIRECTOR.name}
               </h2>
-              <p className="mt-3 text-lg font-bold text-[#faf7f0]">{DIRECTOR.roleTitle}</p>
-              <p className="mt-4 text-base text-[#d2d7e4] leading-relaxed max-w-xl">
+              <p className="mt-3 text-base sm:text-lg font-bold text-[#faf7f0]">{DIRECTOR.roleTitle}</p>
+              <p className="mt-3 sm:mt-4 text-sm sm:text-base text-[#d2d7e4] leading-relaxed max-w-xl">
                 {DIRECTOR.funnyLine}
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-3">
+              <div className="mt-7 sm:mt-8 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
                 <button
                   type="button"
                   onClick={() => {
                     comedyAudio.playApplause();
                     onCelebrate();
                   }}
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#d9a441] px-6 py-3 font-display font-extrabold text-sm sm:text-base text-[#0e1017] hover:bg-[#e8b856] transition-colors cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#d9a441] px-6 py-3 font-display font-extrabold text-sm sm:text-base text-[#0e1017] hover:bg-[#e8b856] transition-colors cursor-pointer whitespace-nowrap min-h-[44px]"
                 >
-                  <PartyPopper className="w-5 h-5" />
+                  <PartyPopper className="w-5 h-5 shrink-0" />
                   <span>تحية وتصفيق للمخرج</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => onSelectForVideo(CAST_MEMBERS.length + 1)}
-                  className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/5 px-6 py-3 font-display font-bold text-sm sm:text-base text-[#faf7f0] hover:bg-white/15 transition-colors cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/5 px-6 py-3 font-display font-bold text-sm sm:text-base text-[#faf7f0] hover:bg-white/15 transition-colors cursor-pointer whitespace-nowrap min-h-[44px]"
                 >
-                  <Play className="w-4 h-4 fill-[#faf7f0]" />
+                  <Play className="w-4 h-4 fill-[#faf7f0] shrink-0" />
                   <span>اعرضه في ختام الفيديو</span>
                 </button>
               </div>

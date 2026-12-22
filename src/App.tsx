@@ -10,6 +10,8 @@ import {
   Theater,
   Maximize2,
   ArrowUp,
+  Menu,
+  X,
 } from 'lucide-react';
 import { TheaterStage3D, type StageLightingPreset } from './scene/TheaterStage3D';
 import { VideoShowPlayer } from './components/VideoShowPlayer';
@@ -25,7 +27,10 @@ export default function App() {
   const [penguinDancing, setPenguinDancing] = useState(true);
   const [snowEnabled, setSnowEnabled] = useState(true);
   const [lightingPreset, setLightingPreset] = useState<StageLightingPreset>('festive');
-  const [dockExpanded, setDockExpanded] = useState(true);
+  const [dockExpanded, setDockExpanded] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 768 : true,
+  );
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const [activeTrack, setActiveTrack] = useState<MusicTrackId>('penguin');
   const [beatPulse, setBeatPulse] = useState(0);
@@ -108,51 +113,88 @@ export default function App() {
   }, [toggleCurtains]);
 
   return (
-    <div className="min-h-screen bg-[#0e1017] text-[#f5f3ee] overflow-x-hidden">
+    <div className="min-h-screen bg-[#0e1017] text-[#f5f3ee] overflow-x-clip">
       {/* Celebratory Confetti Layer */}
       <ConfettiBurst burstKey={confettiKey} />
 
-      {/* Top Navigation Bar (Strict 3-zone contract, single-line controls) */}
-      <header className="sticky top-0 z-40 flex items-center justify-between gap-6 px-5 sm:px-8 py-3.5 bg-[#0e1017]/95 border-b border-white/10">
-        {/* Zone 1: Single-line Brand Wordmark */}
-        <a
-          href="#stage"
-          className="font-display font-black text-lg sm:text-xl text-[#fce7a8] whitespace-nowrap shrink-0"
-        >
-          مسرح شباب جامعة
-        </a>
+      {/* Top Navigation Bar (Responsive 3-zone contract + mobile menu drawer) */}
+      <header className="sticky top-0 z-40 bg-[#0e1017]/95 border-b border-white/10">
+        <div className="flex items-center justify-between gap-3 sm:gap-6 px-4 sm:px-8 py-3">
+          {/* Zone 1: Single-line Brand Wordmark */}
+          <a
+            href="#stage"
+            onClick={() => setMobileMenuOpen(false)}
+            className="font-display font-black text-base sm:text-xl text-[#fce7a8] whitespace-nowrap shrink-0"
+          >
+            مسرح شباب جامعة
+          </a>
 
-        {/* Zone 2: Clean Typography Nav Links */}
-        <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-[#cbd2e0]">
-          <a href="#stage" className="hover:text-[#fce7a8] transition-colors whitespace-nowrap shrink-0">
-            المسرح
-          </a>
-          <a href="#video" className="hover:text-[#fce7a8] transition-colors whitespace-nowrap shrink-0">
-            الفيديو
-          </a>
-          <a href="#cast" className="hover:text-[#fce7a8] transition-colors whitespace-nowrap shrink-0">
-            الأبطال
-          </a>
-          <a href="#director" className="hover:text-[#fce7a8] transition-colors whitespace-nowrap shrink-0">
-            المخرج
-          </a>
-        </nav>
+          {/* Zone 2: Clean Typography Nav Links (Desktop) */}
+          <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-[#cbd2e0]">
+            <a href="#stage" className="hover:text-[#fce7a8] transition-colors whitespace-nowrap shrink-0">
+              المسرح
+            </a>
+            <a href="#video" className="hover:text-[#fce7a8] transition-colors whitespace-nowrap shrink-0">
+              الفيديو
+            </a>
+            <a href="#cast" className="hover:text-[#fce7a8] transition-colors whitespace-nowrap shrink-0">
+              الأبطال
+            </a>
+            <a href="#director" className="hover:text-[#fce7a8] transition-colors whitespace-nowrap shrink-0">
+              المخرج
+            </a>
+          </nav>
 
-        {/* Zone 3: Single Primary Action */}
-        <button
-          type="button"
-          onClick={() => launchVideoAt(0, true)}
-          className="inline-flex items-center gap-2 rounded-lg bg-[#d9a441] px-4 py-2 font-display font-bold text-xs sm:text-sm text-[#0e1017] hover:bg-[#e8b856] transition-colors cursor-pointer whitespace-nowrap shrink-0"
-        >
-          <Play className="w-3.5 h-3.5 fill-[#0e1017]" />
-          <span>شغّل العرض</span>
-        </button>
+          {/* Zone 3: Single Primary Action + Mobile Menu Toggle */}
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                launchVideoAt(0, true);
+              }}
+              className="inline-flex items-center gap-1.5 sm:gap-2 rounded-lg bg-[#d9a441] px-3 sm:px-4 py-2 font-display font-bold text-xs sm:text-sm text-[#0e1017] hover:bg-[#e8b856] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            >
+              <Play className="w-3.5 h-3.5 fill-[#0e1017]" />
+              <span>شغّل العرض</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((v) => !v)}
+              aria-label="القائمة"
+              className="md:hidden inline-flex items-center justify-center rounded-lg border border-white/15 bg-white/5 p-2 text-[#faf7f0] hover:bg-white/15 transition-colors cursor-pointer"
+            >
+              {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile Dropdown Nav */}
+        {mobileMenuOpen && (
+          <nav className="md:hidden flex flex-col border-t border-white/10 bg-[#121622] px-4 py-2 text-sm font-medium text-[#cbd2e0]">
+            {[
+              { href: '#stage', label: 'المسرح' },
+              { href: '#video', label: 'الفيديو' },
+              { href: '#cast', label: 'الأبطال' },
+              { href: '#director', label: 'المخرج' },
+            ].map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className="py-2.5 px-2 rounded-lg hover:bg-white/5 hover:text-[#fce7a8] transition-colors"
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+        )}
       </header>
 
       {/* HERO SECTION: Full-Viewport 3D Christmas Theater Stage */}
       <section
         id="stage"
-        className="relative w-full min-h-[calc(100vh-61px)] flex flex-col items-center justify-center overflow-hidden"
+        className="relative w-full min-h-[calc(100svh-57px)] flex flex-col items-center justify-between pt-10 sm:pt-14 pb-3 overflow-hidden gap-6"
       >
         {/* Dedicated Three.js WebGL Stage Canvas Container (No backdrop-filter over WebGL!) */}
         <TheaterStage3D
@@ -170,37 +212,37 @@ export default function App() {
         />
 
         {/* Center 3D Opener Headline */}
-        <div className="relative z-10 flex flex-col items-center text-center px-5 max-w-4xl -mt-20 sm:-mt-28 pointer-events-auto">
-          <p className="text-sm sm:text-lg font-bold text-[#fce7a8] mb-3 tracking-wide drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">
+        <div className="relative z-10 flex flex-1 flex-col items-center justify-center text-center px-4 sm:px-5 max-w-4xl w-full pointer-events-auto">
+          <p className="text-xs sm:text-lg font-bold text-[#fce7a8] mb-2 sm:mb-3 tracking-wide drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">
             ليلة العرض الكبير · مسرح شباب جامعة يقدم
           </p>
 
-          <h1 className="font-display font-black text-4xl sm:text-6xl md:text-7xl leading-[1.15] text-3d-gold [text-wrap:balance]">
+          <h1 className="font-display font-black text-3xl sm:text-6xl md:text-7xl leading-[1.18] text-3d-gold [text-wrap:balance]">
             مسرحية الكريسماس
           </h1>
 
-          <p className="mt-4 text-sm sm:text-lg text-[#eef1f6] max-w-xl leading-relaxed drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
+          <p className="mt-3 sm:mt-4 text-sm sm:text-lg text-[#eef1f6] max-w-xl leading-relaxed drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
             أضحك عرض مسرحي مع أبطالنا وطيور البطريق الراقصة · بإخراج الأستاذ باصون هاني
           </p>
 
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+          <div className="mt-6 sm:mt-7 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center gap-2.5 sm:gap-3 w-full max-w-xs sm:max-w-none">
             <button
               type="button"
               onClick={() => {
                 comedyAudio.playSleighBells();
                 launchVideoAt(0, true);
               }}
-              className="inline-flex items-center gap-2.5 rounded-xl bg-[#d9a441] px-7 py-3.5 font-display font-extrabold text-base text-[#0e1017] shadow-[0_12px_32px_rgba(217,164,65,0.42)] hover:bg-[#e8b856] active:scale-[0.98] transition-all cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-2.5 rounded-xl bg-[#d9a441] px-6 sm:px-7 py-3 sm:py-3.5 font-display font-extrabold text-sm sm:text-base text-[#0e1017] shadow-[0_12px_32px_rgba(217,164,65,0.42)] hover:bg-[#e8b856] active:scale-[0.98] transition-all cursor-pointer whitespace-nowrap min-h-[44px]"
             >
-              <Play className="w-5 h-5 fill-[#0e1017]" />
+              <Play className="w-4 h-4 sm:w-5 sm:h-5 fill-[#0e1017]" />
               <span>ابدأ الفيديو بالصوت</span>
             </button>
             <button
               type="button"
               onClick={closeEverythingWithCurtain}
-              className="inline-flex items-center gap-2 rounded-xl border border-[#d9a441]/60 bg-[#9e242f] px-6 py-3.5 font-display font-bold text-base text-white shadow-[0_8px_24px_rgba(158,36,47,0.45)] hover:bg-[#b52c38] transition-colors cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#d9a441]/60 bg-[#9e242f] px-5 sm:px-6 py-3 sm:py-3.5 font-display font-bold text-sm sm:text-base text-white shadow-[0_8px_24px_rgba(158,36,47,0.45)] hover:bg-[#b52c38] transition-colors cursor-pointer whitespace-nowrap min-h-[44px]"
             >
-              <StageCurtainIcon className="w-5 h-5" />
+              <StageCurtainIcon className="w-4 h-4 sm:w-5 sm:h-5" />
               <span>اقفل ستارة المسرح</span>
             </button>
             <button
@@ -210,31 +252,28 @@ export default function App() {
                 triggerConfetti();
                 scrollToSection('cast');
               }}
-              className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-[#0e1017]/80 px-6 py-3.5 font-display font-bold text-base text-[#faf7f0] hover:bg-[#1a1f2e] transition-colors cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/25 bg-[#0e1017]/80 px-5 sm:px-6 py-3 sm:py-3.5 font-display font-bold text-sm sm:text-base text-[#faf7f0] hover:bg-[#1a1f2e] transition-colors cursor-pointer whitespace-nowrap min-h-[44px]"
             >
               <span>شاهد أبطال العرض</span>
             </button>
           </div>
         </div>
 
-        {/* Collapsible Bottom Control Dock (Solid/translucent rgba without backdrop-filter over WebGL!) */}
-        <div
-          className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center transition-transform duration-300"
-          style={{
-            maxWidth: 'min(920px, 94vw)',
-            transform: dockExpanded ? 'translate(-50%, 0)' : 'translate(-50%, calc(100% - 34px))',
-          }}
-        >
+        {/* Collapsible Bottom Control Dock (In-flow so it NEVER collides with Hero CTA buttons on mobile!) */}
+        <div className="relative z-20 flex flex-col items-center w-full max-w-[min(920px,95vw)] px-2">
           <button
             type="button"
             onClick={() => setDockExpanded((v) => !v)}
-            className="inline-flex items-center gap-1.5 rounded-t-lg border border-b-0 border-white/15 bg-[#121622]/95 px-4 py-1.5 text-xs font-medium text-[#d9a441] hover:text-[#fce7a8] transition-colors cursor-pointer whitespace-nowrap"
+            className={`inline-flex items-center gap-1.5 border border-white/15 bg-[#121622]/95 px-4 py-1.5 text-xs font-medium text-[#d9a441] hover:text-[#fce7a8] transition-colors cursor-pointer whitespace-nowrap ${
+              dockExpanded ? 'rounded-t-lg border-b-0' : 'rounded-lg'
+            }`}
           >
             {dockExpanded ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronUp className="w-3.5 h-3.5" />}
             <span>{dockExpanded ? 'إخفاء تحكم المسرح' : 'عرض تحكم المسرح'}</span>
           </button>
 
-          <div className="flex flex-wrap items-center justify-center gap-2 rounded-xl border border-white/15 bg-[#121622]/95 px-3 py-2.5 shadow-2xl">
+          {dockExpanded && (
+            <div className="flex flex-wrap items-center justify-center gap-2 rounded-xl border border-white/15 bg-[#121622]/95 px-3 py-2.5 shadow-2xl w-full sm:w-auto">
             <button
               type="button"
               onClick={toggleCurtains}
@@ -307,6 +346,7 @@ export default function App() {
               <span>كونفيتي</span>
             </button>
           </div>
+          )}
         </div>
       </section>
 
@@ -370,8 +410,8 @@ export default function App() {
 
       {/* FULLSCREEN CINEMA MODAL FOR SHOW DAY */}
       {cinemaModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/92 p-3 sm:p-6">
-          <div className="w-full h-full max-w-6xl max-h-[92vh]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/92 p-2 sm:p-6">
+          <div className="w-full h-full max-w-6xl max-h-[95svh]">
             <VideoShowPlayer
               isModal
               activeTrack={activeTrack}

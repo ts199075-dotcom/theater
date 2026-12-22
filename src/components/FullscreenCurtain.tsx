@@ -57,13 +57,13 @@ export function FullscreenCurtain({ closed, onOpen }: FullscreenCurtainProps) {
 
       {/* Only ONE clean button to reopen the curtain */}
       {closed && (
-        <div className="absolute inset-0 flex items-center justify-center">
+        <div className="absolute inset-0 flex items-center justify-center px-4">
           <button
             type="button"
             onClick={onOpen}
-            className="inline-flex items-center gap-3 rounded-xl border-2 border-[#fce7a8]/80 bg-[#d9a441] px-9 py-4 font-display font-black text-xl text-[#0e1017] shadow-[0_18px_50px_rgba(0,0,0,0.72)] hover:bg-[#e8b856] active:scale-[0.98] transition-all cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-2.5 sm:gap-3 rounded-xl border-2 border-[#fce7a8]/80 bg-[#d9a441] px-7 sm:px-9 py-3.5 sm:py-4 font-display font-black text-lg sm:text-xl text-[#0e1017] shadow-[0_18px_50px_rgba(0,0,0,0.72)] hover:bg-[#e8b856] active:scale-[0.98] transition-all cursor-pointer whitespace-nowrap min-h-[48px]"
           >
-            <Theater className="w-6 h-6" />
+            <Theater className="w-5 h-5 sm:w-6 sm:h-6 shrink-0" />
             <span>افتح الستارة</span>
           </button>
         </div>

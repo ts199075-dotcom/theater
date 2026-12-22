@@ -295,15 +295,15 @@ export function VideoShowPlayer({
     <div
       ref={playerContainerRef}
       className={`relative w-full overflow-hidden rounded-2xl border border-[#d9a441]/35 bg-[#0b0e16] shadow-2xl ${
-        isModal ? 'h-full flex flex-col justify-between' : ''
+        isModal ? 'max-h-[94svh] h-full flex flex-col justify-between overflow-y-auto' : ''
       }`}
     >
       {/* Top Cinema Bar */}
-      <div className="flex items-center justify-between gap-4 border-b border-white/10 bg-[#121622] px-5 py-3">
-        <div className="flex items-center gap-3 min-w-0">
-          <Film className="w-5 h-5 text-[#d9a441] shrink-0" />
-          <span className="font-display font-bold text-sm md:text-base text-[#faf7f0] truncate">
-            فيديو عرض مسرحية الكريسماس
+      <div className="flex items-center justify-between gap-2 sm:gap-4 border-b border-white/10 bg-[#121622] px-3 sm:px-5 py-2.5 sm:py-3 shrink-0">
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+          <Film className="w-4 h-4 sm:w-5 sm:h-5 text-[#d9a441] shrink-0" />
+          <span className="font-display font-bold text-xs sm:text-base text-[#faf7f0] truncate">
+            فيديو مسرحية الكريسماس
           </span>
           <span className="hidden sm:inline text-xs text-[#b7bdcc]" aria-hidden="true">·</span>
           <span className="hidden sm:inline text-xs text-[#d9a441] tabular-nums whitespace-nowrap">
@@ -348,8 +348,10 @@ export function VideoShowPlayer({
 
       {/* Main Animated Video Viewport */}
       <div
-        className={`relative w-full overflow-hidden bg-gradient-to-b from-[#170f18] via-[#0e1322] to-[#0a0c13] select-none ${
-          isModal ? 'flex-1 min-h-[380px]' : 'aspect-[16/9] min-h-[380px] sm:min-h-[460px]'
+        className={`relative w-full overflow-hidden bg-gradient-to-b from-[#170f18] via-[#0e1322] to-[#0a0c13] select-none flex flex-col justify-center ${
+          isModal
+            ? 'flex-1 min-h-[290px] sm:min-h-[380px]'
+            : 'min-h-[420px] sm:min-h-[460px] md:aspect-[16/9]'
         }`}
       >
         {/* Theatrical Sweeping Spotlight Cones */}
@@ -402,9 +404,9 @@ export function VideoShowPlayer({
               <button
                 type="button"
                 onClick={handleStartShow}
-                className="group inline-flex items-center gap-3 rounded-xl bg-[#d9a441] px-8 py-4 font-display font-extrabold text-lg text-[#0e1017] shadow-[0_10px_30px_rgba(217,164,65,0.4)] hover:bg-[#e8b856] active:scale-[0.98] transition-all cursor-pointer whitespace-nowrap"
+                className="group inline-flex items-center justify-center gap-2.5 sm:gap-3 rounded-xl bg-[#d9a441] px-5 sm:px-8 py-3.5 sm:py-4 font-display font-extrabold text-sm sm:text-lg text-[#0e1017] shadow-[0_10px_30px_rgba(217,164,65,0.4)] hover:bg-[#e8b856] active:scale-[0.98] transition-all cursor-pointer max-w-full"
               >
-                <Play className="w-6 h-6 fill-[#0e1017]" />
+                <Play className="w-5 h-5 sm:w-6 sm:h-6 fill-[#0e1017] shrink-0" />
                 <span>تشغيل الفيديو برقصة البطريق</span>
               </button>
             </div>
@@ -437,11 +439,11 @@ export function VideoShowPlayer({
           /* Slides 1..9: Cast Member / Director Video Showcase */
           <div
             key={currentMember.id}
-            className="relative z-10 flex h-full w-full flex-col md:flex-row items-center justify-center gap-6 px-5 sm:px-10 py-6"
+            className="relative z-10 flex h-full w-full flex-col md:flex-row items-center justify-center gap-4 sm:gap-6 px-4 sm:px-10 py-5 sm:py-6"
           >
             {/* Framed Photo with Ken Burns + Beat Bounce */}
             <div
-              className="anim-comic-in relative flex-shrink-0 transition-transform duration-150"
+              className="anim-comic-in relative flex-shrink-0 transition-transform duration-150 max-w-full"
               style={{
                 transform: beatBounce
                   ? `scale(1.035) rotate(${slideIndex % 2 === 0 ? 1.2 : -1.2}deg)`
@@ -455,10 +457,10 @@ export function VideoShowPlayer({
                   onCelebrate();
                 }}
                 title="اضغط للمفاجأة!"
-                className={`group relative block overflow-hidden rounded-2xl border-2 bg-[#0c0f16] shadow-[0_22px_50px_rgba(0,0,0,0.65)] cursor-pointer ${
+                className={`group relative block overflow-hidden rounded-2xl border-2 bg-[#0c0f16] shadow-[0_22px_50px_rgba(0,0,0,0.65)] cursor-pointer mx-auto ${
                   currentMember.isDirector
-                    ? 'border-[#d9a441] w-[240px] sm:w-[290px] md:w-[310px] aspect-[3/4]'
-                    : 'border-[#d9a441]/70 w-[290px] sm:w-[400px] md:w-[440px] lg:w-[480px] aspect-[4/3]'
+                    ? 'border-[#d9a441] w-[min(64vw,220px)] sm:w-[270px] md:w-[300px] aspect-[3/4]'
+                    : 'border-[#d9a441]/70 w-[min(84vw,340px)] sm:w-[400px] md:w-[430px] lg:w-[480px] aspect-[4/3]'
                 }`}
               >
                 {imgErrorIds[currentMember.id] ? (
@@ -496,17 +498,17 @@ export function VideoShowPlayer({
               ) : null}
               <h3
                 className={`font-display font-black leading-tight text-3d-gold [text-wrap:balance] ${
-                  currentMember.isDirector ? 'text-4xl sm:text-5xl' : 'text-5xl sm:text-6xl'
+                  currentMember.isDirector ? 'text-3xl sm:text-5xl' : 'text-4xl sm:text-6xl'
                 }`}
               >
                 {currentMember.name}
               </h3>
               {currentMember.roleTitle ? (
-                <p className="mt-2 text-base sm:text-lg font-bold text-[#faf7f0]">
+                <p className="mt-1.5 sm:mt-2 text-sm sm:text-lg font-bold text-[#faf7f0]">
                   {currentMember.roleTitle}
                 </p>
               ) : null}
-              <p className="mt-3 text-xl sm:text-2xl font-bold text-[#eef1f6] leading-relaxed">
+              <p className="mt-2 sm:mt-3 text-lg sm:text-2xl font-bold text-[#eef1f6] leading-relaxed">
                 {currentMember.funnyLine}
               </p>
 
@@ -537,24 +539,24 @@ export function VideoShowPlayer({
               type="button"
               onClick={handlePrev}
               aria-label="الصورة السابقة"
-              className="absolute right-3 top-1/2 -translate-y-1/2 z-20 inline-flex items-center justify-center rounded-full bg-black/55 border border-white/15 p-2.5 text-white hover:bg-[#d9a441] hover:text-[#0e1017] transition-colors cursor-pointer"
+              className="absolute right-1.5 sm:right-3 top-1/2 -translate-y-1/2 z-20 inline-flex items-center justify-center rounded-full bg-black/65 border border-white/15 p-2 sm:p-2.5 text-white hover:bg-[#d9a441] hover:text-[#0e1017] transition-colors cursor-pointer"
             >
-              <SkipForward className="w-5 h-5" />
+              <SkipForward className="w-4 h-4 sm:w-5 sm:h-5" />
             </button>
             <button
               type="button"
               onClick={handleNext}
               aria-label="الصورة التالية"
-              className="absolute left-3 top-1/2 -translate-y-1/2 z-20 inline-flex items-center justify-center rounded-full bg-black/55 border border-white/15 p-2.5 text-white hover:bg-[#d9a441] hover:text-[#0e1017] transition-colors cursor-pointer"
+              className="absolute left-1.5 sm:left-3 top-1/2 -translate-y-1/2 z-20 inline-flex items-center justify-center rounded-full bg-black/65 border border-white/15 p-2 sm:p-2.5 text-white hover:bg-[#d9a441] hover:text-[#0e1017] transition-colors cursor-pointer"
             >
-              <SkipBack className="w-5 h-5" />
+              <SkipBack className="w-4 h-4 sm:w-5 sm:h-5" />
             </button>
           </>
         )}
       </div>
 
       {/* Video Player Controls Bar */}
-      <div className="border-t border-white/10 bg-[#121622] px-4 sm:px-6 py-4 space-y-4">
+      <div className="border-t border-white/10 bg-[#121622] px-3 sm:px-6 py-3 sm:py-4 space-y-3 sm:space-y-4 shrink-0">
         {/* Progress Scrubber + Chapter Markers */}
         <div className="space-y-2">
           <div className="relative flex items-center">
@@ -612,12 +614,12 @@ export function VideoShowPlayer({
         </div>
 
         {/* Transport + Music + Volume Row */}
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
+        <div className="flex flex-col lg:flex-row lg:flex-wrap lg:items-center lg:justify-between gap-3">
+          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
             <button
               type="button"
               onClick={handleTogglePlay}
-              className="inline-flex items-center gap-2 rounded-lg bg-[#d9a441] px-4 py-2 font-display font-bold text-sm text-[#0e1017] hover:bg-[#e8b856] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#d9a441] px-4 py-2 font-display font-bold text-sm text-[#0e1017] hover:bg-[#e8b856] transition-colors cursor-pointer whitespace-nowrap shrink-0 min-h-[40px]"
             >
               {isPlaying ? <Pause className="w-4 h-4 fill-[#0e1017]" /> : <Play className="w-4 h-4 fill-[#0e1017]" />}
               <span>{isPlaying ? 'إيقاف مؤقت' : 'تشغيل'}</span>
@@ -625,7 +627,7 @@ export function VideoShowPlayer({
             <button
               type="button"
               onClick={handlePrev}
-              className="inline-flex items-center justify-center rounded-lg bg-white/10 p-2 text-white hover:bg-white/20 transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center rounded-lg bg-white/10 p-2.5 text-white hover:bg-white/20 transition-colors cursor-pointer min-h-[40px] min-w-[40px]"
               title="السابق"
               aria-label="السابق"
             >
@@ -634,7 +636,7 @@ export function VideoShowPlayer({
             <button
               type="button"
               onClick={handleNext}
-              className="inline-flex items-center justify-center rounded-lg bg-white/10 p-2 text-white hover:bg-white/20 transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center rounded-lg bg-white/10 p-2.5 text-white hover:bg-white/20 transition-colors cursor-pointer min-h-[40px] min-w-[40px]"
               title="التالي"
               aria-label="التالي"
             >
@@ -643,7 +645,7 @@ export function VideoShowPlayer({
             <button
               type="button"
               onClick={handleRestart}
-              className="inline-flex items-center justify-center rounded-lg bg-white/10 p-2 text-white hover:bg-white/20 transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center rounded-lg bg-white/10 p-2.5 text-white hover:bg-white/20 transition-colors cursor-pointer min-h-[40px] min-w-[40px]"
               title="إعادة من الأول"
               aria-label="إعادة من الأول"
             >
@@ -651,7 +653,7 @@ export function VideoShowPlayer({
             </button>
 
             {/* Speed selector */}
-            <div className="hidden sm:flex items-center gap-1 rounded-lg bg-white/5 p-1 mr-1">
+            <div className="flex items-center gap-1 rounded-lg bg-white/5 p-1">
               {SPEEDS.map((sp, i) => (
                 <button
                   key={sp.label}
@@ -669,48 +671,50 @@ export function VideoShowPlayer({
             </div>
           </div>
 
-          {/* Music Track Switcher */}
-          <div className="flex flex-wrap items-center gap-1.5 rounded-lg bg-white/5 p-1">
-            <Music className="w-4 h-4 text-[#d9a441] mx-1.5 shrink-0" />
-            {MUSIC_TRACKS.map((t) => (
-              <button
-                key={t.id}
-                type="button"
-                onClick={() => handleTrackPick(t.id)}
-                className={`px-2.5 py-1 text-xs rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
-                  activeTrack === t.id
-                    ? 'bg-[#9e242f] text-white font-semibold'
-                    : 'text-[#c3cad9] hover:text-white'
-                }`}
-              >
-                {t.label}
-              </button>
-            ))}
-          </div>
+          <div className="flex flex-wrap items-center justify-center sm:justify-between lg:justify-end gap-3">
+            {/* Music Track Switcher */}
+            <div className="flex flex-wrap items-center justify-center gap-1 rounded-lg bg-white/5 p-1 max-w-full">
+              <Music className="w-4 h-4 text-[#d9a441] mx-1 shrink-0" />
+              {MUSIC_TRACKS.map((t) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => handleTrackPick(t.id)}
+                  className={`px-2.5 py-1.5 text-xs rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                    activeTrack === t.id
+                      ? 'bg-[#9e242f] text-white font-semibold'
+                      : 'text-[#c3cad9] hover:text-white'
+                  }`}
+                >
+                  {t.label}
+                </button>
+              ))}
+            </div>
 
-          {/* Volume Control */}
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setMuted((m) => !m)}
-              className="inline-flex items-center justify-center rounded-lg bg-white/10 p-2 text-white hover:bg-white/20 transition-colors cursor-pointer"
-              aria-label={muted ? 'تشغيل الصوت' : 'كتم الصوت'}
-            >
-              {muted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
-            </button>
-            <input
-              type="range"
-              min={0}
-              max={1}
-              step={0.05}
-              value={muted ? 0 : volume}
-              onChange={(e) => {
-                setMuted(false);
-                setVolume(Number(e.target.value));
-              }}
-              aria-label="مستوى الصوت"
-              className="stage-slider w-20 cursor-pointer"
-            />
+            {/* Volume Control */}
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setMuted((m) => !m)}
+                className="inline-flex items-center justify-center rounded-lg bg-white/10 p-2 text-white hover:bg-white/20 transition-colors cursor-pointer min-h-[38px] min-w-[38px]"
+                aria-label={muted ? 'تشغيل الصوت' : 'كتم الصوت'}
+              >
+                {muted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
+              </button>
+              <input
+                type="range"
+                min={0}
+                max={1}
+                step={0.05}
+                value={muted ? 0 : volume}
+                onChange={(e) => {
+                  setMuted(false);
+                  setVolume(Number(e.target.value));
+                }}
+                aria-label="مستوى الصوت"
+                className="stage-slider w-20 cursor-pointer"
+              />
+            </div>
           </div>
         </div>
 
