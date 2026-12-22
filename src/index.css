@@ -1,0 +1,222 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cairo", system-ui, sans-serif;
+  --font-sans: "Tajawal", system-ui, sans-serif;
+  --color-stage-dark: #0e1017;
+  --color-stage-surface: #171b26;
+  --color-stage-gold: #d9a441;
+  --color-stage-crimson: #9e242f;
+  --color-stage-pine: #1f5c43;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #0e1017;
+    color: #f5f3ee;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Custom compositor-only theatrical animations */
+@keyframes kenBurnsA {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.09) translate3d(-1.5%, -1%, 0);
+  }
+}
+
+@keyframes kenBurnsB {
+  0% {
+    transform: scale(1.08) translate3d(1.5%, 0.5%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(-0.5%, -0.5%, 0);
+  }
+}
+
+@keyframes comicBounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.76) translate3d(0, 32px, 0) rotate(-2deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.03) translate3d(0, -6px, 0) rotate(0.8deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0) rotate(0deg);
+  }
+}
+
+@keyframes captionPop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes penguinWaddle {
+  0%, 100% {
+    transform: rotate(-4deg) translate3d(0, 0, 0);
+  }
+  25% {
+    transform: rotate(0deg) translate3d(0, -6px, 0);
+  }
+  50% {
+    transform: rotate(4deg) translate3d(0, 0, 0);
+  }
+  75% {
+    transform: rotate(0deg) translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes spotlightSweep {
+  0%, 100% {
+    opacity: 0.45;
+    transform: translate3d(-10%, 0, 0) rotate(-6deg);
+  }
+  50% {
+    opacity: 0.72;
+    transform: translate3d(10%, 0, 0) rotate(6deg);
+  }
+}
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes confettiFall {
+  0% {
+    transform: translate3d(0, -20px, 0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--drift, 30px), 110vh, 0) rotate(540deg);
+    opacity: 0;
+  }
+}
+
+.anim-ken-burns-a {
+  animation: kenBurnsA 6.5s ease-out forwards;
+}
+
+.anim-ken-burns-b {
+  animation: kenBurnsB 6.5s ease-out forwards;
+}
+
+.anim-comic-in {
+  animation: comicBounceIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.anim-caption-pop {
+  animation: captionPop 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.anim-waddle {
+  animation: penguinWaddle 0.9s ease-in-out infinite;
+}
+
+.anim-float {
+  animation: floatGentle 3.6s ease-in-out infinite;
+}
+
+.anim-spotlight {
+  animation: spotlightSweep 9s ease-in-out infinite;
+}
+
+.anim-confetti {
+  animation: confettiFall var(--dur, 3.2s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* 3D text depth for the main show opener */
+.text-3d-gold {
+  color: #fce7a8;
+  text-shadow:
+    0 1px 0 #c9922f,
+    0 2px 0 #b88122,
+    0 3px 0 #a36d16,
+    0 4px 0 #8a590f,
+    0 5px 0 #6f450a,
+    0 6px 1px rgba(0, 0, 0, 0.35),
+    0 10px 24px rgba(0, 0, 0, 0.55),
+    0 0 36px rgba(217, 164, 65, 0.35);
+}
+
+.text-3d-ivory {
+  color: #faf7f0;
+  text-shadow:
+    0 1px 0 #d3c9b4,
+    0 2px 0 #b7ab93,
+    0 3px 0 #948870,
+    0 4px 0 #706551,
+    0 8px 20px rgba(0, 0, 0, 0.6);
+}
+
+.perspective-stage {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-ken-burns-a,
+  .anim-ken-burns-b,
+  .anim-comic-in,
+  .anim-caption-pop,
+  .anim-waddle,
+  .anim-float,
+  .anim-spotlight,
+  .anim-confetti {
+    animation: none !important;
+  }
+}
+
+/* Styled range input for video timeline */
+input[type="range"].stage-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  outline: none;
+}
+
+input[type="range"].stage-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #d9a441;
+  border: 2px solid #0e1017;
+  cursor: pointer;
+}
+
+input[type="range"].stage-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #d9a441;
+  border: 2px solid #0e1017;
+  cursor: pointer;
+}
